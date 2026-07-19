@@ -1,6 +1,6 @@
 # 📦 api-solicitudes
 
-> Microservicio de gestión de solicitudes desarrollado con **Clean Architecture**, **Spring Boot 3** y buenas prácticas de ingeniería de software.
+> Requests management microservice developed using **Clean Architecture**, **Spring Boot 3**, and software engineering best practices.
 
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.2-brightgreen?logo=springboot)
@@ -11,222 +11,96 @@
 
 ---
 
-## 📐 Decisiones Arquitectónicas (Clean Architecture)
+## 📐 Architectural Decisions (Clean Architecture)
 
-| Capa / Componente       | Patrón / Estrategia                          | Tecnología / Framework                              |
-|-------------------------|----------------------------------------------|-----------------------------------------------------|
-| View / Controlador      | Controlador REST + OpenAPI                   | Spring MVC + Springdoc OpenAPI 3                    |
-| Seguridad               | Seguridad Perimetral Delegada + RBAC         | Spring Security + `GatewayHeaderAuthenticationFilter` |
-| Business Logic          | Use Cases / Service Layer                    | Servicios Spring puros + `@Transactional`           |
-| Data Access             | Repository Pattern + ORM                     | Spring Data JPA + Hibernate                         |
-| Database Migrations     | Evolución Controlada del Esquema             | Flyway Migrations                                   |
-| Caching Layer           | Cache-Aside con TTL Declarativo               | Redis (Spring Cache + `RedisCacheManager`)          |
-| Resilience              | Circuit Breaker & Time Limiter               | Resilience4j                                        |
-| Integration Testing     | Entornos Aislados Efímeros                   | JUnit 5 + Testcontainers (PostgreSQL / Redis)       |
+| Layer / Component | Pattern / Strategy | Technology / Framework |
+|-------------------|--------------------|------------------------|
+| View / Controller | REST Controller + OpenAPI | Spring MVC + Springdoc OpenAPI 3 |
+| Security | Delegated Perimeter Security + RBAC | Spring Security + `GatewayHeaderAuthenticationFilter` |
+| Business Logic | Use Cases / Service Layer | Pure Spring Services + `@Transactional` |
+| Data Access | Repository Pattern + ORM | Spring Data JPA + Hibernate |
+| Database Migrations | Controlled Schema Evolution | Flyway Migrations |
+| Caching Layer | Cache-Aside with Declarative TTL | Redis (Spring Cache + `RedisCacheManager`) |
+| Resilience | Circuit Breaker & Time Limiter | Resilience4j |
+| Integration Testing | Isolated Ephemeral Environments | JUnit 5 + Testcontainers (PostgreSQL / Redis) |
 
 > [!NOTE]
-> **Nota de Diseño de Seguridad:** Siguiendo un modelo de arquitectura *Zero Trust Interno*, la firma digital del JWT es validada exclusivamente por el API Gateway en la frontera. Este microservicio confía en las cabeceras sanitizadas propagadas por el Gateway, abstrayendo la lógica de desencriptado a través de un filtro personalizado de extracción de *claims*.
+> **Security Design Note:** Following an *Internal Zero Trust* architecture model, the JWT digital signature is validated exclusively by the API Gateway at the boundary. This microservice trusts the sanitized headers propagated by the Gateway, abstracting the decryption logic through a custom claims extraction filter.
 
 ---
 
-## 🛠️ Documentación
+## 🛠️ Documentation
 
-Puedes encontrar la documentación ampliada del proyecto, diagramas de clases, DER y el documento de arquitectura técnica en nuestro repositorio compartido de Google Drive:
+You can find the extended project documentation, class diagrams, Entity-Relationship Diagrams (ERD), and the technical architecture document in our shared Google Drive repository:
 
-📁 [Acceder a Google Drive del Proyecto](https://drive.google.com/drive/u/0/folders/1D96ec5TUwWO3Y1StIQOz0mDU_mWvXsTZ)
-
----
-
-## 💻 Stack Tecnológico
-
-### Componentes de Software
-
-| Tecnología       | Versión           | Uso                                                          |
-|------------------|-------------------|--------------------------------------------------------------|
-| Java             | 21 (Amazon Corretto) | Lenguaje de programación principal (Modern Features)      |
-| Spring Boot      | 3.4.2             | Framework base del ecosistema backend                        |
-| Flyway           | 9.x               | Gestión y control de versiones de bases de datos             |
-| Resilience4j     | 2.2.0             | Tolerancia a fallos e integración resiliente                 |
-| Lombok           | —                 | Reducción de código boilerplate en DTOs y Entidades          |
-
-### Infraestructura y Persistencia
-
-| Tecnología              | Versión              | Uso                                                          |
-|-------------------------|----------------------|--------------------------------------------------------------|
-| PostgreSQL (Supabase)   | 15+                  | Base de datos relacional para entornos productivos           |
-| Redis Cloud / Local     | 7.x                  | Almacenamiento en caché distribuido de segundo nivel         |
-| Docker / Compose        | 2.27+                | Contenedores para empaquetamiento local y productivo         |
-| AWS EC2                 | t2.micro / Ubuntu    | Servidor de cómputo en la nube para el despliegue funcional  |
-| Testcontainers          | 1.19+                | Orquestación automática de contenedores Docker efímeros para Testing |
+📁 [Access Project Google Drive](https://drive.google.com/drive/u/0/folders/1D96ec5TUwWO3Y1StIQOz0mDU_mWvXsTZ)
 
 ---
 
-## 🚀 Requisitos Previos
+## 💻 Tech Stack
 
-Antes de compilar o ejecutar el proyecto en tu máquina local, asegúrate de tener:
+### Software Components
 
-- ✅ **Docker & Docker Compose** corriendo activamente.
-- ✅ **Java Development Kit (JDK) 21** configurado en tus variables de entorno.
-- ✅ Un cliente **Git** configurado.
+| Technology | Version | Usage |
+|------------|---------|-------|
+| Java | 21 (Amazon Corretto) | Core programming language (Modern Features) |
+| Spring Boot | 3.4.2 | Base framework for the backend ecosystem |
+| Flyway | 9.x | Database versioning and migration management |
+| Resilience4j | 2.2.0 | Fault tolerance and resilient integration |
+| Lombok | — | Boilerplate code reduction in DTOs and Entities |
+
+### Infrastructure and Persistence
+
+| Technology | Version | Usage |
+|------------|---------|-------|
+| PostgreSQL (Supabase) | 15+ | Relational database for production environments |
+| Redis Cloud / Local | 7.x | Distributed second-level caching |
+| Docker / Compose | 2.27+ | Containerization for local packaging and production |
+| AWS EC2 | t2.micro / Ubuntu | Cloud compute server for functional deployment |
+| Testcontainers | 1.19+ | Automatic orchestration of ephemeral Docker containers for Testing |
 
 ---
 
-## 🏁 Inicio Rápido (Quick Start)
+## 🚀 Prerequisites
 
-### 1. Clonar el repositorio
+Before compiling or running the project on your local machine, make sure you have:
+
+- ✅ **Docker & Docker Compose** actively running.
+- ✅ **Java Development Kit (JDK) 21** configured in your environment variables.
+- ✅ A configured **Git** client.
+
+---
+
+## 🏁 Quick Start
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ServiPlus-S-A/api-solicitudes.git
+git clone [https://github.com/ServiPlus-S-A/api-solicitudes.git](https://github.com/ServiPlus-S-A/api-solicitudes.git)
 cd api-solicitudes
-```
-
-### 2. Configurar Variables de Entorno
-
-Duplica el archivo de ejemplo en la raíz del proyecto para habilitar tus configuraciones locales:
-
-```bash
-cp .env.example .env
-```
-
-> Asegúrate de que las credenciales del archivo `.env` coincidan con tus puertos locales de Docker o tus instancias activas de Supabase / Redis en la nube.
-
-### 3. Desplegar Infraestructura Local (PostgreSQL y Redis)
-
-Utiliza Docker Compose para levantar las dependencias necesarias de manera automatizada:
-
-```bash
-docker compose up -d
-```
-
-### 4. Compilar y Ejecutar la Aplicación
-
-Ejecuta el wrapper de Gradle para iniciar el servidor de desarrollo:
-
-```bash
-./gradlew bootRun
-```
-
-El microservicio se iniciará y estará expuesto en el puerto **8085** bajo el contexto base `/api`.
-
-| Recurso              | URL                                                          |
-|----------------------|--------------------------------------------------------------|
-| 📖 Swagger UI        | http://localhost:8085/api/swagger-ui/index.html              |
-| 📊 Actuator Health   | http://localhost:8085/api/actuator/health                    |
-
----
-
-## 🔧 Comandos Útiles de Desarrollo
-
-### Control de Calidad y Formato Local
-
-**Compilar y Validar Estilo (Checkstyle):**
-
-```bash
-./gradlew clean compileJava checkstyleMain checkstyleTest
-```
-
-**Correr Análisis de Código Estático Local:**
-
-> Instala la extensión **SonarLint** en tu IDE para auditar en tiempo real vulnerabilidades y *Code Smells*.
-
-### Ejecución de Pruebas Unitarias e Integración
-
-**Correr Suite de Tests con Reporte de Cobertura:**
-
-```bash
-./gradlew test
-```
-
-> Las pruebas de integración levantarán automáticamente instancias reales de bases de datos y Redis en contenedores Docker efímeros gracias a **Testcontainers**, garantizando total aislamiento.
-
-**Ver Reporte de Cobertura Local (JaCoCo):**
-
-Abre el archivo generado en tu navegador:
-
-```
-build/reports/jacoco/test/html/index.html
-```
-
----
-
-## 📂 Estructura del Repositorio
-
-```
-api-solicitudes/
-├── .github/workflows/        # Pipelines de Automatización (CI/CD GitHub Actions)
-├── config/checkstyle/        # Reglas estrictas de calidad y estilo de código
+2. Configure Environment VariablesDuplicate the template file at the root of the project to enable your local configurations:Bashcp .env.example .env
+Ensure that the credentials in the .env file match your local Docker ports or your active cloud instances of Supabase / Redis.3. Deploy Local Infrastructure (PostgreSQL and Redis)Use Docker Compose to spin up the required dependencies automatically:Bashdocker compose up -d
+Execute the Gradle wrapper to start the development server:Bash./gradlew bootRun
+The microservice will start and be exposed on port 8085 under the /api base context.ResourceURL📖 Swagger UIhttp://localhost:8085/api/swagger-ui/index.html📊 Actuator Healthhttp://localhost:8085/api/actuator/health🔧 Useful Development CommandsLocal Quality Control and FormattingCompile and Validate Code Style (Checkstyle):Bash./gradlew clean compileJava checkstyleMain checkstyleTest
+Run Local Static Code Analysis:Install the SonarLint extension in your IDE to audit vulnerabilities and Code Smells in real time.Running Unit and Integration TestsRun Test Suite with Coverage Report:Bash./gradlew test
+Integration tests will automatically spin up real database and Redis instances in ephemeral Docker containers using Testcontainers, guaranteeing total isolation.View Local Coverage Report (JaCoCo):Open the generated file in your browser:build/reports/jacoco/test/html/index.html
+📂 Repository Structureapi-solicitudes/
+├── .github/workflows/        # Automation Pipelines (CI/CD GitHub Actions)
+├── config/checkstyle/        # Strict code quality and style rules
 ├── src/
 │   ├── main/
 │   │   ├── java/com/traceability/solicitudes/
-│   │   │   ├── config/       # Configuraciones (Seguridad, Caché, Async)
-│   │   │   ├── controller/   # Controladores REST expuestos
-│   │   │   ├── integration/  # Clientes externos resiliencia (HTTP Clients)
-│   │   │   ├── model/        # Entidades del Modelo de Dominio
-│   │   │   ├── repository/   # Repositorios JPA
-│   │   │   └── service/      # Capa de Lógica de Negocio Central
+│   │   │   ├── config/       # Configurations (Security, Cache, Async)
+│   │   │   ├── controller/   # Exposed REST Controllers
+│   │   │   ├── integration/  # Resilient external clients (HTTP Clients)
+│   │   │   ├── model/        # Domain Model Entities
+│   │   │   ├── repository/   # JPA Repositories
+│   │   │   └── service/      # Core Business Logic Layer
 │   │   └── resources/
-│   │       ├── db/migration/ # Scripts Evolutivos de Base de Datos (Flyway)
+│   │       ├── db/migration/ # Database Evolutionary Scripts (Flyway)
 │   │       └── application.yml
-│   └── test/                 # Pruebas Unitarias e Integración (Testcontainers)
-├── docker-compose.yml        # Orquestación de contenedores locales
-├── build.gradle              # Configuración de Dependencias Gradle
-└── README.md                 # Documentación principal del sistema
-```
-
----
-
-## 📊 Estado del Proyecto
-
-| Sprint | Estado          | Descripción                                                                         |
-|--------|-----------------|-------------------------------------------------------------------------------------|
-| S0     | ✅ Completado   | Configuración de arquitectura base, Modelos JPA, Migraciones Flyway y Pipeline CI/CD inicial. |
-| S1     | ✅ Completado   | Implementación de Lógica de Solicitudes, Filtros de Seguridad y Pruebas Unitarias. |
-| S2     | 🏃 En Progreso  | Integración de Disyuntores (Resilience4j), Caché Redis Declarativa y Testcontainers.  |
-| S3     | 🔜 Pendiente    | Optimización de infraestructura, auditorías SonarCloud y despliegue final en AWS EC2. |
-
----
-
-## 🔄 Flujo de Trabajo (Git Flow & Pipeline)
-
-- Las ramas de desarrollo se nombran con el formato `feature/descripcion-corta` o `fix/issue-detectado`.
-- Antes de enviar cualquier cambio, se deben pasar las pruebas locales con `./gradlew test`.
-- Se crea un **Pull Request (PR)** apuntando hacia la rama `develop`.
-- El pipeline de **GitHub Actions** se dispara automáticamente ejecutando:
-  - Validación estricta con **Checkstyle**.
-  - Pruebas de integración automatizadas con **Testcontainers**.
-  - Auditoría de calidad de código con **SonarCloud**.
-  - Revisión inteligente y retroalimentación automática de código mediante **Qodo (PR-Agent)**.
-  - Verificación de cobertura mínima obligatoria del **80%** con **JaCoCo**.
-- Tras la aprobación de los *Quality Gates*, se realiza el merge a `develop`.
-
----
-
-## 🔐 Secrets de GitHub Actions
-
-Para el correcto funcionamiento de los workflows de automatización, configure las siguientes variables en `Settings -> Secrets and variables -> Actions`:
-
-| Variable / Secret      | Propósito                                                                     |
-|------------------------|-------------------------------------------------------------------------------|
-| `SONAR_TOKEN`          | Token de autenticación privado para reportar métricas a SonarCloud.           |
-| `OPENAI_API_KEY`       | Llave API para energizar las revisiones automáticas del agente de IA Qodo.    |
-| `DOCKERHUB_USERNAME`   | Usuario de DockerHub para almacenar imágenes construidas del microservicio.   |
-| `DOCKERHUB_TOKEN`      | Token seguro de acceso con alcance de escritura para DockerHub.               |
-| `EC2_HOST`             | Dirección IP pública de la instancia AWS EC2 de producción.                   |
-| `EC2_USER`             | Usuario del sistema operativo para acceso SSH (ej. `ubuntu`).                 |
-| `EC2_SSH_KEY`          | Llave privada `.pem` completa para la conexión segura con el servidor.        |
-
----
-
-## 👥 Créditos
-
-Desarrollado por el equipo de **Ingeniería de Sistemas** de la **Universidad del Valle** (Sede Cali), Escuela de Ingeniería de Sistemas y Computación:
-
-- **Jhoan Sebastian Fernandez** — [GitHub Profile](https://github.com)
-- **Andres Perea** — [GitHub Profile](https://github.com)
-- **Nicolas Mosorongo** — [GitHub Profile](https://github.com)
-
----
-
-## 📄 Licencia
-
-Este proyecto se distribuye bajo la licencia **MIT** — consulte el archivo [`LICENSE`](./LICENSE) para obtener más información.
+│   └── test/                 # Unit and Integration Tests (Testcontainers)
+├── docker-compose.yml        # Local container orchestration
+├── build.gradle              # Gradle Dependency Configuration
+└── README.md                 # Main system documentation
+📊 Project StatusSprintStatusDescriptionS0✅ CompletedBase architecture setup, JPA Models, Flyway Migrations, and initial CI/CD Pipeline.S1✅ CompletedRequests Logic Implementation, Security Filters, and Unit Testing.S2🏃 In ProgressCircuit Breaker Integration (Resilience4j), Declarative Redis Cache, and Testcontainers.S3🔜 PendingInfrastructure optimization, SonarCloud audits, and final deployment on AWS EC2.🔄 Workflow (Git Flow & Pipeline)Development branches are named using the format feature/short-description or fix/detected-issue.Before submitting any changes, local tests must pass using ./gradlew test.A Pull Request (PR) is created targeting the develop branch.The GitHub Actions pipeline triggers automatically, executing:Strict code style validation with Checkstyle.Automated integration tests with Testcontainers.Code quality auditing with SonarCloud.Intelligent code review and automatic feedback via Qodo (PR-Agent).Mandatory minimum 80% code coverage verification with JaCoCo.Upon approval of the Quality Gates, the branch is merged into develop.🔐 GitHub Actions SecretsFor the automation workflows to function correctly, configure the following variables under Settings -> Secrets and variables -> Actions:Variable / SecretPurposeSONAR_TOKENPrivate authentication token to report metrics to SonarCloud.OPENAI_API_KEYAPI Key to power automated code reviews by the Qodo AI agent.DOCKERHUB_USERNAMEDockerHub username to store built microservice images.DOCKERHUB_TOKENSecure access token with write scope for DockerHub.EC2_HOSTPublic IP address of the production AWS EC2 instance.EC2_USEROperating system user for SSH access (e.g., ubuntu).EC2_SSH_KEYFull .pem private key for secure connection to the server.👥 CreditsDeveloped by the Systems Engineering team from the Universidad del Valle (Cali Campus), School of Systems and Computing Engineering:Jhoan Sebastian Fernandez — GitHub ProfileAndres Perea — GitHub ProfileNicolas Mosorongo — GitHub Profile📄 LicenseThis project is distributed under the MIT License — see the LICENSE file for details.
